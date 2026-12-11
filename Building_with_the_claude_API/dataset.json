@@ -1,0 +1,14 @@
+[
+  {
+    "task": "Parse an AWS CloudFormation template to extract all resource logical IDs and their types",
+    "format": "python"
+  },
+  {
+    "task": "Create a JSON policy document that allows an IAM user to read and write to a specific S3 bucket",
+    "format": "json"
+  },
+  {
+    "task": "Write a regex pattern to validate AWS EC2 instance IDs (format: i-followed by 8 or 17 hexadecimal characters)",
+    "format": "regex"
+  }
+]
