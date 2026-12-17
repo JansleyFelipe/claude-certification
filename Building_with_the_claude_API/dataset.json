@@ -1,14 +1,17 @@
 [
   {
-    "task": "Parse an AWS CloudFormation template to extract all resource logical IDs and their types",
-    "format": "python"
+    "task": "Parse an AWS S3 bucket name and object key from an S3 URI in the format 's3://bucket-name/path/to/object'",
+    "format": "regex",
+    "solution_criteria": "The regex should correctly extract the bucket name and object key as separate groups from valid S3 URIs, and should handle paths with multiple slashes"
   },
   {
-    "task": "Create a JSON policy document that allows an IAM user to read and write to a specific S3 bucket",
-    "format": "json"
+    "task": "Create a JSON configuration object for an AWS Lambda function that specifies runtime as Python 3.11, memory as 256 MB, timeout as 60 seconds, and environment variables for API_KEY and REGION",
+    "format": "json",
+    "solution_criteria": "The JSON object should have correct structure for Lambda configuration, include all specified parameters with appropriate keys and values, and use valid data types"
   },
   {
-    "task": "Write a regex pattern to validate AWS EC2 instance IDs (format: i-followed by 8 or 17 hexadecimal characters)",
-    "format": "regex"
+    "task": "Write a Python function that takes an AWS IAM role ARN and returns the role name by extracting it from the ARN format 'arn:aws:iam::123456789012:role/role-name'",
+    "format": "python",
+    "solution_criteria": "The function should correctly extract the role name from standard IAM ARNs, handle the role path separator correctly, and return only the role name"
   }
 ]
