@@ -1,0 +1,254 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Prompt Evaluation Report</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 20px;
+                color: #333;
+            }
+            .header {
+                background-color: #f0f0f0;
+                padding: 20px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+            }
+            .summary-stats {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .stat-box {
+                background-color: #fff;
+                border-radius: 5px;
+                padding: 15px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                flex-basis: 30%;
+                min-width: 200px;
+            }
+            .stat-value {
+                font-size: 24px;
+                font-weight: bold;
+                margin-top: 5px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th {
+                background-color: #4a4a4a;
+                color: white;
+                text-align: left;
+                padding: 12px;
+            }
+            td {
+                padding: 10px;
+                border-bottom: 1px solid #ddd;
+                vertical-align: top;
+            }
+            tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+            .output-cell {
+                white-space: pre-wrap;
+            }
+            .score {
+                font-weight: bold;
+                padding: 5px 10px;
+                border-radius: 3px;
+                display: inline-block;
+            }
+            .score-high {
+                background-color: #c8e6c9;
+                color: #2e7d32;
+            }
+            .score-medium {
+                background-color: #fff9c4;
+                color: #f57f17;
+            }
+            .score-low {
+                background-color: #ffcdd2;
+                color: #c62828;
+            }
+            .output {
+                overflow: auto;
+                white-space: pre-wrap;
+            }
+
+            .output pre {
+                background-color: #f5f5f5;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                padding: 10px;
+                margin: 0;
+                font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                font-size: 14px;
+                line-height: 1.4;
+                color: #333;
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+                overflow-x: auto;
+                white-space: pre-wrap; 
+                word-wrap: break-word; 
+            }
+
+            td {
+                width: 20%;
+            }
+            .score-col {
+                width: 80px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Prompt Evaluation Report</h1>
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <div>Total Test Cases</div>
+                    <div class="stat-value">3</div>
+                </div>
+                <div class="stat-box">
+                    <div>Average Score</div>
+                    <div class="stat-value">9.0 / 10</div>
+                </div>
+                <div class="stat-box">
+                    <div>Pass Rate (≥7)</div>
+                    <div class="stat-value">100.0%</div>
+                </div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Prompt Inputs</th>
+                    <th>Solution Criteria</th>
+                    <th>Output</th>
+                    <th>Score</th>
+                    <th>Reasoning</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+            <tr>
+                <td>Testing with a highly technical scientific abstract containing domain-specific jargon, acronyms, and specialized nomenclature to ensure accurate topic extraction despite complex terminology</td>
+                <td class="prompt-inputs"><strong>content:</strong> This study investigates the photocatalytic degradation of persistent organic pollutants (POPs) using titanium dioxide (TiO2) nanoparticles synthesized via sol-gel methodology. UV-Vis spectroscopy and X-ray diffraction (XRD) analysis confirmed the formation of anatase phase crystals with average particle sizes of 12-15 nm. The catalytic efficiency was evaluated through HPLC quantification of bisphenol A (BPA) and polychlorinated biphenyls (PCBs) under various pH conditions, light intensities, and catalyst concentrations. Mechanistic pathways involving reactive oxygen species (ROS), particularly hydroxyl radicals (•OH) and superoxide anions (•O2−), were elucidated using electron paramagnetic resonance (EPR) spectroscopy. Surface characterization via Brunauer-Emmett-Teller (BET) analysis revealed specific surface areas of 185 m²/g, correlating directly with photodegradation rates. The doped TiO2 samples exhibited enhanced visible-light absorption (λ > 400 nm) compared to commercial P25, achieving 94% mineralization of target contaminants within 240 minutes.</td>
+                <td class="criteria">• Extracts domain-specific topics including materials (TiO2, nanoparticles), analytical techniques (HPLC, XRD, EPR, BET), chemical compounds (BPA, PCBs, ROS), and processes (photocatalytic degradation, sol-gel synthesis)<br>• Successfully identifies and includes acronyms and specialized nomenclature as distinct topics rather than ignoring technical jargon<br>• Returns output as a valid JSON array of strings with appropriate topic granularity</td>
+                <td class="output"><pre>
+[
+    "Photocatalytic degradation",
+    "Persistent organic pollutants (POPs)",
+    "Titanium dioxide (TiO2) nanoparticles",
+    "Sol-gel methodology",
+    "UV-Vis spectroscopy",
+    "X-ray diffraction (XRD)",
+    "Anatase phase crystals",
+    "Nanoparticle size analysis",
+    "Catalytic efficiency",
+    "HPLC quantification",
+    "Bisphenol A (BPA)",
+    "Polychlorinated biphenyls (PCBs)",
+    "pH conditions",
+    "Light intensity",
+    "Catalyst concentration",
+    "Reactive oxygen species (ROS)",
+    "Hydroxyl radicals (•OH)",
+    "Superoxide anions (•O2−)",
+    "Electron paramagnetic resonance (EPR) spectroscopy",
+    "Surface characterization",
+    "Brunauer-Emmett-Teller (BET) analysis",
+    "Specific surface area",
+    "Photodegradation rates",
+    "Doped TiO2",
+    "Visible-light absorption",
+    "Commercial P25 catalyst",
+    "Mineralization",
+    "Contaminant degradation"
+]
+</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution meets all mandatory requirements: it provides a valid JSON array of strings containing topics from the passage with no extra commentary. It successfully addresses all secondary criteria by extracting domain-specific materials, techniques, compounds, and processes while including technical nomenclature and acronyms. The granularity is appropriate for a scholarly article. The only minor issue is the inclusion of a few inferred topics rather than purely explicit mentions, but this is minor and arguably enhances topic completeness. The solution demonstrates excellent comprehension of the technical content.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a humanities passage discussing historical events, philosophical concepts, and cultural movements to evaluate how the prompt handles abstract, non-quantifiable topics and subjective subject matter</td>
+                <td class="prompt-inputs"><strong>content:</strong> The Enlightenment fundamentally reshaped European intellectual culture through its emphasis on reason, empiricism, and individual rights. Philosophers such as Locke and Rousseau challenged absolutist authority by proposing social contract theory, arguing that legitimate governance derives from consent of the governed. Simultaneously, the scientific revolution advanced by figures like Newton and Descartes displaced medieval scholasticism, establishing mechanical philosophy as the dominant explanatory framework. These intellectual currents intertwined with emerging bourgeois economic interests and nationalist sentiments, creating tensions between traditional ecclesiastical authority and secular governance that would culminate in revolutionary upheavals across the Atlantic world. The movement's emphasis on universal human rationality, however, coexisted paradoxically with the persistence and justification of colonial exploitation and slavery, revealing the limits of Enlightenment universalism.</td>
+                <td class="criteria">• Extracts abstract concepts and movements (e.g., Enlightenment, scientific revolution, social contract theory)<br>• Captures philosophical ideas and historical trends referenced in the passage<br>• Returns output as a valid JSON array of strings<br>• Identifies both explicit and implicit topics without omitting significant subjects discussed</td>
+                <td class="output"><pre>
+[
+    "Enlightenment",
+    "Reason",
+    "Empiricism",
+    "Individual rights",
+    "John Locke",
+    "Jean-Jacques Rousseau",
+    "Social contract theory",
+    "Absolutist authority",
+    "Consent of the governed",
+    "Scientific revolution",
+    "Isaac Newton",
+    "René Descartes",
+    "Medieval scholasticism",
+    "Mechanical philosophy",
+    "Bourgeois economic interests",
+    "Nationalist sentiments",
+    "Ecclesiastical authority",
+    "Secular governance",
+    "Revolutionary upheavals",
+    "Atlantic world revolutions",
+    "Universal human rationality",
+    "Colonial exploitation",
+    "Slavery",
+    "Enlightenment universalism"
+]
+</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution meets all mandatory requirements: it is a valid JSON array of strings containing topics from the passage, with clean formatting and no extraneous commentary. All major topics are present—philosophical figures, movements, theories, tensions, and paradoxes. The extraction is thorough and contextually appropriate. Minor issues include slight redundancy in some topic pairs and one entry that stretches the definition of a 'topic' slightly, but these do not constitute violations of the core requirements. The solution demonstrates strong understanding of what constitutes a topic in an academic context.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with an interdisciplinary social science passage containing overlapping topics (e.g., psychology, economics, and policy) to verify the prompt can disambiguate related but distinct concepts</td>
+                <td class="prompt-inputs"><strong>content:</strong> Recent behavioral economics research demonstrates how cognitive biases influence financial decision-making, particularly in low-income populations where scarcity mindset reduces cognitive bandwidth for long-term planning. This phenomenon intersects with policy discussions surrounding mandatory savings programs and financial literacy interventions, which economists argue could increase household wealth accumulation by 12-18% annually. Psychological studies reveal that loss aversion and present bias create systematic deviations from rational choice theory, while simultaneously, policymakers debate whether paternalistic nudges violate consumer autonomy or represent efficient welfare-maximizing strategies. The debate highlights tensions between behavioral insights suggesting interventions improve outcomes and libertarian concerns about choice architecture manipulation.</td>
+                <td class="criteria">• Extracts all distinct conceptual topics without redundancy (e.g., cognitive biases, financial decision-making, scarcity mindset, savings policy, financial literacy, loss aversion, present bias, rational choice theory, paternalism, consumer autonomy, choice architecture)<br>• Correctly disambiguates overlapping topics that belong to different disciplines (psychology vs. economics vs. policy) rather than merging them<br>• Returns output as a valid JSON array of strings</td>
+                <td class="output"><pre>
+[
+    "Behavioral economics",
+    "Cognitive biases",
+    "Financial decision-making",
+    "Low-income populations",
+    "Scarcity mindset",
+    "Cognitive bandwidth",
+    "Long-term planning",
+    "Mandatory savings programs",
+    "Financial literacy interventions",
+    "Household wealth accumulation",
+    "Loss aversion",
+    "Present bias",
+    "Rational choice theory",
+    "Paternalistic nudges",
+    "Consumer autonomy",
+    "Welfare-maximizing strategies",
+    "Choice architecture",
+    "Behavioral interventions",
+    "Libertarian concerns",
+    "Policy implications"
+]
+</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution fully satisfies all mandatory requirements: it provides a valid JSON array containing only topic strings with no extra commentary. For secondary criteria, it demonstrates strong performance by extracting all major conceptual topics (cognitive biases, loss aversion, present bias, rational choice theory, scarcity mindset, financial literacy, paternalism, consumer autonomy, choice architecture, etc.) without significant redundancy. The topics are well-disambiguated across economics, psychology, and policy domains. The only minor detriment is the inclusion of two meta-level topics ('Behavioral interventions' and 'Policy implications') that represent inferred concepts rather than explicitly stated topics in the passage. Despite this small issue, the solution comprehensively captures the scholarly content's main topics.</td>
+            </tr>
+        
+            </tbody>
+        </table>
+    </body>
+    </html>
+    

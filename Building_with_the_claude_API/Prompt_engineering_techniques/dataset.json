@@ -1,0 +1,39 @@
+[
+  {
+    "prompt_inputs": {
+      "content": "Recent behavioral economics research demonstrates how cognitive biases influence financial decision-making, particularly in low-income populations where scarcity mindset reduces cognitive bandwidth for long-term planning. This phenomenon intersects with policy discussions surrounding mandatory savings programs and financial literacy interventions, which economists argue could increase household wealth accumulation by 12-18% annually. Psychological studies reveal that loss aversion and present bias create systematic deviations from rational choice theory, while simultaneously, policymakers debate whether paternalistic nudges violate consumer autonomy or represent efficient welfare-maximizing strategies. The debate highlights tensions between behavioral insights suggesting interventions improve outcomes and libertarian concerns about choice architecture manipulation."
+    },
+    "solution_criteria": [
+      "Extracts all distinct conceptual topics without redundancy (e.g., cognitive biases, financial decision-making, scarcity mindset, savings policy, financial literacy, loss aversion, present bias, rational choice theory, paternalism, consumer autonomy, choice architecture)",
+      "Correctly disambiguates overlapping topics that belong to different disciplines (psychology vs. economics vs. policy) rather than merging them",
+      "Returns output as a valid JSON array of strings"
+    ],
+    "task_description": "\n    Extract topics out of a passage of text from a scholarly article into a JSON array of strings\n    ",
+    "scenario": "Testing with an interdisciplinary social science passage containing overlapping topics (e.g., psychology, economics, and policy) to verify the prompt can disambiguate related but distinct concepts"
+  },
+  {
+    "prompt_inputs": {
+      "content": "The Enlightenment fundamentally reshaped European intellectual culture through its emphasis on reason, empiricism, and individual rights. Philosophers such as Locke and Rousseau challenged absolutist authority by proposing social contract theory, arguing that legitimate governance derives from consent of the governed. Simultaneously, the scientific revolution advanced by figures like Newton and Descartes displaced medieval scholasticism, establishing mechanical philosophy as the dominant explanatory framework. These intellectual currents intertwined with emerging bourgeois economic interests and nationalist sentiments, creating tensions between traditional ecclesiastical authority and secular governance that would culminate in revolutionary upheavals across the Atlantic world. The movement's emphasis on universal human rationality, however, coexisted paradoxically with the persistence and justification of colonial exploitation and slavery, revealing the limits of Enlightenment universalism."
+    },
+    "solution_criteria": [
+      "Extracts abstract concepts and movements (e.g., Enlightenment, scientific revolution, social contract theory)",
+      "Captures philosophical ideas and historical trends referenced in the passage",
+      "Returns output as a valid JSON array of strings",
+      "Identifies both explicit and implicit topics without omitting significant subjects discussed"
+    ],
+    "task_description": "\n    Extract topics out of a passage of text from a scholarly article into a JSON array of strings\n    ",
+    "scenario": "Testing with a humanities passage discussing historical events, philosophical concepts, and cultural movements to evaluate how the prompt handles abstract, non-quantifiable topics and subjective subject matter"
+  },
+  {
+    "prompt_inputs": {
+      "content": "This study investigates the photocatalytic degradation of persistent organic pollutants (POPs) using titanium dioxide (TiO2) nanoparticles synthesized via sol-gel methodology. UV-Vis spectroscopy and X-ray diffraction (XRD) analysis confirmed the formation of anatase phase crystals with average particle sizes of 12-15 nm. The catalytic efficiency was evaluated through HPLC quantification of bisphenol A (BPA) and polychlorinated biphenyls (PCBs) under various pH conditions, light intensities, and catalyst concentrations. Mechanistic pathways involving reactive oxygen species (ROS), particularly hydroxyl radicals (\u2022OH) and superoxide anions (\u2022O2\u2212), were elucidated using electron paramagnetic resonance (EPR) spectroscopy. Surface characterization via Brunauer-Emmett-Teller (BET) analysis revealed specific surface areas of 185 m\u00b2/g, correlating directly with photodegradation rates. The doped TiO2 samples exhibited enhanced visible-light absorption (\u03bb > 400 nm) compared to commercial P25, achieving 94% mineralization of target contaminants within 240 minutes."
+    },
+    "solution_criteria": [
+      "Extracts domain-specific topics including materials (TiO2, nanoparticles), analytical techniques (HPLC, XRD, EPR, BET), chemical compounds (BPA, PCBs, ROS), and processes (photocatalytic degradation, sol-gel synthesis)",
+      "Successfully identifies and includes acronyms and specialized nomenclature as distinct topics rather than ignoring technical jargon",
+      "Returns output as a valid JSON array of strings with appropriate topic granularity"
+    ],
+    "task_description": "\n    Extract topics out of a passage of text from a scholarly article into a JSON array of strings\n    ",
+    "scenario": "Testing with a highly technical scientific abstract containing domain-specific jargon, acronyms, and specialized nomenclature to ensure accurate topic extraction despite complex terminology"
+  }
+]
